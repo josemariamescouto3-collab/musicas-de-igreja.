@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8f1d32">
+<title>Músicas de Igreja</title>
+<style>
+:root{--red:#98263b;--red2:#b83a50;--ink:#252a31;--muted:#737b84;--bg:#f5f7f8;--line:#e8eaed;--gold:#c6a45d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.app{max-width:850px;margin:auto;min-height:100vh;background:#f8fafb;padding-bottom:88px;box-shadow:0 0 35px #17202b0a}
+header{height:66px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{width:39px;height:39px;border-radius:12px;background:#fff0f2;color:var(--red);display:grid;place-items:center;font-size:23px}
+.brand{font-weight:750;flex:1;font-size:17px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.5px}
+.iconbtn{border:0;background:#f5f6f7;border-radius:10px;width:38px;height:38px;font-size:18px;color:#555}
+main{padding:17px}.page{display:none}.page.active{display:block}
+.hero{padding:19px;border-radius:17px;color:white;background:linear-gradient(125deg,#762034,#b63b50);position:relative;overflow:hidden}
+.hero:after{content:"✝";position:absolute;right:20px;top:8px;font-size:100px;opacity:.09}
+.eyebrow{font-size:10px;letter-spacing:1.2px;opacity:.8;font-weight:700}.hero h1{font-size:21px;margin:8px 0}.hero p{font-size:12px;line-height:1.5;max-width:78%;margin:0;color:#ffedf0}
+.hero .date{display:inline-block;margin-top:14px;padding:6px 10px;border-radius:20px;background:#ffffff20;font-size:11px}
+.search{display:flex;gap:8px;margin:16px 0}.search input,.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:white;border-radius:11px;padding:12px;font:inherit;font-size:13px;outline-color:var(--red)}
+.search button,.primary{border:0;background:var(--red);color:white;border-radius:10px;padding:0 16px;font-weight:650}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:21px 1px 10px}.sectionhead h2{font-size:15px;margin:0}.subtle{font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.shortcut{border:1px solid var(--line);background:white;border-radius:13px;padding:14px;text-align:left;color:var(--ink);font:inherit}.shortcut b{display:block;color:var(--red);font-size:22px;margin-bottom:7px}.shortcut span{font-size:12px;font-weight:700}.shortcut small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0}.song{display:flex;gap:11px;align-items:center;cursor:pointer}.song+.song{border-top:1px solid #f0f1f2;padding-top:12px;margin-top:12px}.cover{width:42px;height:42px;border-radius:11px;background:#f8edf0;color:var(--red);display:grid;place-items:center;font-size:20px;flex-shrink:0}.songinfo{flex:1;min-width:0}.songinfo strong{font-size:13px;display:block}.songinfo small{font-size:10px;color:var(--muted)}.arrow{color:var(--red);font-size:20px}
+h1.title{font-size:22px;margin:6px 0 4px}.desc{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 15px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid var(--line);border-radius:20px;background:white;padding:8px 12px;font-size:11px;color:#555}.chip.active{background:#fff0f2;border-color:#e9c0c8;color:var(--red);font-weight:700}
+.list{display:grid;gap:9px}.songcard{background:white;border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;align-items:center;gap:10px}.songcard .song{flex:1}.star{border:0;background:none;color:#b5a16f;font-size:21px;padding:4px}
+.tabs{display:flex;gap:7px;margin:14px 0}.tabs button{border:1px solid var(--line);background:white;border-radius:20px;padding:8px 14px;font-size:11px}.tabs button.active{background:#fff0f2;color:var(--red);border-color:#e8bac4}
+.lyrics{white-space:pre-wrap;font-size:14px;line-height:1.9;color:#444}.chord{color:var(--red);font-weight:750}
+.field{margin:11px 0}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}.field textarea{min-height:110px;resize:vertical}.field select{appearance:auto}
+.primary{padding:12px 16px;cursor:pointer}.secondary{background:#fff;color:var(--red);border:1px solid #e6c2c9;border-radius:10px;padding:11px 14px;font-weight:650}
+.notice{font-size:10px;color:#818991;line-height:1.5}.empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(850px,100%);height:76px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:8;padding:7px 3px}
+.bottom button{border:0;background:none;color:#737b84;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.bottom button span{font-size:20px}.bottom button.active{color:var(--red);font-weight:750}
+@media(min-width:650px){main{padding:24px}.cards{grid-template-columns:repeat(4,1fr)}.hero{padding:25px}.hero h1{font-size:25px}}
+</style></head>
+<body><div class="app">
+<header><div class="logo">✝</div><div class="brand">Músicas de Igreja<small>LETRAS • CIFRAS • PARTITURAS</small></div><button class="iconbtn" onclick="showPage('admin')" aria-label="Painel administrativo">⚙</button></header>
+<main>
+<section id="inicio" class="page active">
+<div class="hero"><div class="eyebrow">SEJA BEM-VINDO</div><h1>Música que une a comunidade.</h1><p>Encontre letras, cifras e materiais para preparar suas celebrações.</p><span class="date" id="today"></span></div>
+<div class="search"><input id="homeSearch" placeholder="Buscar música, tema ou momento…" oninput="searchFromHome(this.value)"><button onclick="showPage('musicas')">Buscar</button></div>
+<div class="sectionhead"><h2>Explore o conteúdo</h2><span class="subtle">Acesse rapidamente</span></div>
+<div class="cards">
+<button class="shortcut" onclick="showPage('musicas')"><b>♫</b><span>Músicas</span><small>Pesquise por título ou momento</small></button>
+<button class="shortcut" onclick="showPage('favoritas')"><b>♡</b><span>Favoritas</span><small>Suas músicas salvas</small></button>
+<button class="shortcut" onclick="showPage('partituras')"><b>♬</b><span>Partituras</span><small>Materiais para consulta</small></button>
+<button class="shortcut" onclick="showPage('liturgia')"><b>☷</b><span>Liturgia</span><small>Organize sua celebração</small></button>
+</div>
+<div class="sectionhead"><h2>Adicionadas recentemente</h2><button class="secondary" onclick="showPage('musicas')">Ver todas</button></div>
+<div id="recent" class="panel"></div>
+<p class="notice">Este é um protótipo. As informações litúrgicas e os materiais musicais devem ser conferidos e publicados com autorização dos respectivos titulares.</p>
+</section>
+<section id="musicas" class="page"><h1 class="title">Biblioteca de músicas</h1><p class="desc">Consulte letras e cifras e filtre pelo momento da celebração.</p>
+<div class="search"><input id="librarySearch" placeholder="Digite o nome da música…" oninput="renderLibrary()"></div>
+<div class="chips" id="filters"></div><div id="library" class="list"></div>
+<button class="primary" style="margin-top:15px" onclick="showPage('adicionar')">＋ Cadastrar música</button>
+</section>
+<section id="detalhe" class="page"><button class="secondary" onclick="showPage('musicas')">← Voltar</button><h1 class="title" id="songTitle" style="margin-top:15px">Música</h1><p class="desc" id="songMeta"></p><div class="tabs"><button class="active" onclick="songTab('letra',this)">Letra</button><button onclick="songTab('cifra',this)">Cifras</button><button onclick="songTab('partitura',this)">Partitura</button></div><div class="panel"><div id="songLyrics" class="lyrics"></div><div id="songChords" class="lyrics" style="display:none"></div><div id="songScore" class="lyrics" style="display:none"></div></div><p class="notice">Publique apenas letras, cifras e partituras de sua autoria ou cujo uso esteja autorizado.</p></section>
+<section id="favoritas" class="page"><h1 class="title">Minhas favoritas</h1><p class="desc">Guarde aqui as músicas que deseja encontrar rapidamente.</p><div id="favorites" class="list"></div></section>
+<section id="partituras" class="page"><h1 class="title">Partituras</h1><p class="desc">Materiais organizados para apoiar músicos e equipes de canto.</p><div class="panel"><h3>Biblioteca de partituras</h3><p class="desc">Quando uma música cadastrada tiver uma partitura autorizada, ela poderá ser consultada na página de detalhes.</p><button class="primary" onclick="showPage('musicas')">Explorar músicas</button></div></section>
+<section id="liturgia" class="page"><h1 class="title">Liturgia</h1><p class="desc">Área de apoio para organizar os cantos da celebração.</p><div class="panel"><h3>Preparação da celebração</h3><p class="desc">Consulte o calendário e as leituras em uma fonte litúrgica oficial e escolha os cantos adequados à sua comunidade.</p><div class="chips"><span class="chip">Entrada</span><span class="chip">Salmo</span><span class="chip">Aclamação</span><span class="chip">Ofertório</span><span class="chip">Comunhão</span><span class="chip">Final</span></div></div><p class="notice">A liturgia varia conforme a data e o calendário local. Esta demonstração não fornece leituras oficiais atualizadas.</p></section>
+
+<section id="admin" class="page">
+<h1 class="title">Painel do administrador</h1>
+<p class="desc">Gerencie o catálogo: cadastre, edite ou remova músicas salvas neste navegador.</p>
+<div class="panel">
+  <div class="sectionhead" style="margin-top:0"><h2>Resumo do catálogo</h2><span class="subtle" id="adminCount"></span></div>
+  <button class="primary" onclick="resetSongForm()">＋ Cadastrar nova música</button>
+</div>
+<div id="adminSongs" class="list"></div>
+<p class="notice">Este painel é demonstrativo e local. Ainda não possui login seguro nem sincronização entre dispositivos. Para publicar o site, será necessário configurar autenticação e banco de dados no servidor.</p>
+</section>
+
+<section id="adicionar" class="page"><h1 class="title">Cadastrar música</h1><p class="desc">Adicione conteúdo próprio ou autorizado. O cadastro fica salvo neste navegador.</p>
+<form id="songForm" class="panel"><input type="hidden" id="editingId">
+<div class="field"><label for="newTitle">Título da música *</label><input id="newTitle" required maxlength="90" placeholder="Nome da música"></div>
+<div class="field"><label for="newArtist">Autor / intérprete (opcional)</label><input id="newArtist" maxlength="90" placeholder="Nome"></div>
+<div class="field"><label for="newCategory">Momento da celebração</label><select id="newCategory"><option>Entrada</option><option>Salmo</option><option>Aclamação</option><option>Ofertório</option><option>Comunhão</option><option>Final</option><option>Outro</option></select></div>
+<div class="field"><label for="newLyrics">Letra autorizada</label><textarea id="newLyrics" placeholder="Cole aqui uma letra de sua autoria ou autorizada"></textarea></div>
+<div class="field"><label for="newChords">Cifras</label><textarea id="newChords" placeholder="Informe os acordes e a letra de apoio"></textarea></div>
+<div class="field"><label for="newScore">Partitura / link autorizado (opcional)</label><input id="newScore" placeholder="Descrição ou endereço https://…"></div>
+<label style="font-size:11px"><input type="checkbox" id="permission" required> Confirmo que sou titular do material ou tenho autorização para publicá-lo.</label>
+<p><button class="primary" id="saveSongButton" type="submit">Salvar música</button> <button class="secondary" type="button" onclick="showPage('admin')">Cancelar</button></p>
+</form></section>
+</main>
+<nav class="bottom"><button class="active" data-page="inicio" onclick="showPage('inicio',this)"><span>⌂</span>INÍCIO</button><button data-page="musicas" onclick="showPage('musicas',this)"><span>♫</span>MÚSICAS</button><button data-page="partituras" onclick="showPage('partituras',this)"><span>♬</span>PARTITURAS</button><button data-page="liturgia" onclick="showPage('liturgia',this)"><span>☷</span>LITURGIA</button><button data-page="favoritas" onclick="showPage('favoritas',this)"><span>♡</span>FAVORITAS</button></nav>
+</div>
+<script>
+const starter=[
+{id:'s1',title:'Canto de acolhida',artist:'Exemplo demonstrativo',category:'Entrada',lyrics:'Exemplo de espaço para a letra da música.\\n\\nInsira aqui um texto de sua autoria ou com autorização de publicação.',chords:'G                 D\\nExemplo de cifra\\nC                 G\\nAcordes demonstrativos.',score:'Partitura ainda não cadastrada.'},
+{id:'s2',title:'Salmo responsorial',artist:'Exemplo demonstrativo',category:'Salmo',lyrics:'Exemplo de espaço para o refrão do salmo.',chords:'Am              G\\nExemplo de cifra.',score:'Partitura ainda não cadastrada.'},
+{id:'s3',title:'Canto de comunhão',artist:'Exemplo demonstrativo',category:'Comunhão',lyrics:'Exemplo de espaço para a letra do canto.',chords:'C               G\\nExemplo de cifra.',score:'Partitura ainda não cadastrada.'}
+];
+let songs=load('mic_songs',starter), favorites=load('mic_favs',[]);
+let activeFilter='Todas', currentSong=null;
+function load(key,fallback){try{let v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function save(){localStorage.setItem('mic_songs',JSON.stringify(songs));localStorage.setItem('mic_favs',JSON.stringify(favorites))}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));let t=btn||document.querySelector('[data-page="'+id+'"]');if(t)t.classList.add('active');window.scrollTo(0,0);if(id==='musicas')renderLibrary();if(id==='favoritas')renderFavorites();if(id==='admin')renderAdmin()}
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function songRow(s){return `<div class="songcard"><div class="song" onclick="openSong('${s.id}')"><div class="cover">♫</div><div class="songinfo"><strong>${safe(s.title)}</strong><small>${safe(s.category)}${s.artist?' · '+safe(s.artist):''}</small></div><span class="arrow">›</span></div><button class="star" aria-label="Favoritar" onclick="toggleFavorite('${s.id}')">${favorites.includes(s.id)?'★':'☆'}</button></div>`}
+function renderHome(){document.getElementById('recent').innerHTML=songs.length?songs.slice(-3).reverse().map(songRow).join(''):'<div class="empty">Nenhuma música cadastrada ainda.</div>'}
+function renderLibrary(){let q=(document.getElementById('librarySearch')?.value||'').toLowerCase();let cats=['Todas','Entrada','Salmo','Aclamação','Ofertório','Comunhão','Final','Outro'];document.getElementById('filters').innerHTML=cats.map(c=>`<button class="chip ${activeFilter===c?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join('');let found=songs.filter(s=>(activeFilter==='Todas'||s.category===activeFilter)&&(`${s.title} ${s.artist} ${s.category}`).toLowerCase().includes(q));document.getElementById('library').innerHTML=found.length?found.map(songRow).join(''):'<div class="empty">Nenhuma música encontrada.</div>'}
+function setFilter(c){activeFilter=c;renderLibrary()}
+function searchFromHome(q){showPage('musicas');document.getElementById('librarySearch').value=q;renderLibrary()}
+function openSong(id){currentSong=songs.find(s=>s.id===id);if(!currentSong)return;document.getElementById('songTitle').textContent=currentSong.title;document.getElementById('songMeta').textContent=[currentSong.category,currentSong.artist].filter(Boolean).join(' · ');document.getElementById('songLyrics').textContent=currentSong.lyrics||'Letra ainda não cadastrada.';document.getElementById('songChords').textContent=currentSong.chords||'Cifras ainda não cadastradas.';document.getElementById('songScore').textContent=currentSong.score||'Partitura ainda não cadastrada.';showPage('detalhe')}
+function songTab(id,btn){['letra','cifra','partitura'].forEach(k=>document.getElementById('song'+({letra:'Lyrics',cifra:'Chords',partitura:'Score'}[k])).style.display=k===id?'block':'none');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();renderHome();renderLibrary();renderFavorites()}
+function renderFavorites(){let found=songs.filter(s=>favorites.includes(s.id));document.getElementById('favorites').innerHTML=found.length?found.map(songRow).join(''):'<div class="panel empty">Você ainda não salvou favoritas.<br>Toque na estrela ao lado de uma música para guardá-la.</div>'}
+
+function renderAdmin(){
+  document.getElementById('adminCount').textContent=songs.length+' música(s)';
+  const el=document.getElementById('adminSongs');
+  el.innerHTML=songs.length?songs.slice().reverse().map(s=>`
+    <div class="songcard">
+      <div class="cover">♫</div>
+      <div class="songinfo"><strong>${safe(s.title)}</strong><small>${safe(s.category)}${s.artist?' · '+safe(s.artist):''}</small></div>
+      <button class="secondary" onclick="editSong('${s.id}')">Editar</button>
+      <button class="star" style="color:#a33" onclick="deleteSong('${s.id}')" aria-label="Excluir">×</button>
+    </div>`).join(''):'<div class="empty">Nenhuma música cadastrada.</div>';
+}
+function resetSongForm(){
+  document.getElementById('songForm').reset();
+  document.getElementById('editingId').value='';
+  document.getElementById('saveSongButton').textContent='Salvar música';
+  showPage('adicionar');
+}
+function editSong(id){
+  const s=songs.find(x=>x.id===id); if(!s)return;
+  document.getElementById('editingId').value=s.id;
+  document.getElementById('newTitle').value=s.title||'';
+  document.getElementById('newArtist').value=s.artist||'';
+  document.getElementById('newCategory').value=s.category||'Outro';
+  document.getElementById('newLyrics').value=s.lyrics||'';
+  document.getElementById('newChords').value=s.chords||'';
+  document.getElementById('newScore').value=s.score||'';
+  document.getElementById('permission').checked=false;
+  document.getElementById('saveSongButton').textContent='Salvar alterações';
+  showPage('adicionar');
+}
+function deleteSong(id){
+  const s=songs.find(x=>x.id===id); if(!s)return;
+  if(!confirm('Excluir "'+s.title+'"? Esta ação não pode ser desfeita neste navegador.'))return;
+  songs=songs.filter(x=>x.id!==id);favorites=favorites.filter(x=>x!==id);save();
+  renderAdmin();renderHome();renderLibrary();renderFavorites();
+}
+
+document.getElementById('songForm').addEventListener('submit',e=>{e.preventDefault();let id=document.getElementById('editingId').value;let s={id:id||'u'+Date.now(),title:document.getElementById('newTitle').value.trim(),artist:document.getElementById('newArtist').value.trim(),category:document.getElementById('newCategory').value,lyrics:document.getElementById('newLyrics').value,chords:document.getElementById('newChords').value,score:document.getElementById('newScore').value.trim()};if(!s.title)return;if(id){songs=songs.map(x=>x.id===id?s:x)}else{songs.push(s)}save();e.target.reset();document.getElementById('editingId').value='';document.getElementById('saveSongButton').textContent='Salvar música';renderHome();renderAdmin();showPage('admin');});
+document.getElementById('today').textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'full'}).format(new Date());
+renderHome();renderLibrary();
+</script></body></html>
